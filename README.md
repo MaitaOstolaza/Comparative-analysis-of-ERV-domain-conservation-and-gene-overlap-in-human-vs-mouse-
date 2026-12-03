@@ -10,6 +10,21 @@ Although most endogenous retroviruses (ERVs) have undergone extensive sequence d
 
 ## Project structure
 
+Poster/
+├── data/
+│   ├── ERV_mouse_internal.bed
+│   ├── ERV_mouse_loci_annotated_domain.tsv
+│   ├── gencode.v48.primary_assembly.annotation.zip
+│   ├── gencode.vM39.primary_assembly.annotation.zip
+│   ├── HERV_internal_v5.bed
+│   └── HERV_loci_annotated_domains.tsv
+├── figures/
+│   ├── full_length_barplot_combined.pdf / .png
+│   ├── full_length_by_subfamily_top5_percent_horizontal.pdf / .png
+│   └── gene_class_alluvial_gene_body.pdf / .png
+├──bibliography.pdf 
+└── Final code.Rmd
+
 ## Input data
 
 The analysis uses six files. The four ERV files must be placed in `data/` and the two gene annotations in `annotations/`:
@@ -33,9 +48,17 @@ The GENCODE files are distributed as `.gtf.gz`; the code reads them as `.zip` fi
 ## Requirements
 
 ## Bibliography
+* ¹  Montserrat-Ayuso T, Pujol A, Esteve-Codina A. A comprehensive annotation of conserved protein domains in human endogenous retroviruses. NAR Genom Bioinform. 2026;8(1):lqag013. doi: 10.1093/nargab/lqag013. 
+* ² Griffiths DJ. Endogenous retroviruses in the human genome sequence. Genome Biol. 2001 Jun 5;2(6):reviews1017.1. doi: 10.1186/gb-2001-2-6-reviews1017.    
+* ³  Contreras-Galindo, R., Kaplan, M. H., Dube, D., Gonzalez-Hernandez, M. J., Chan, S., Meng, F., Dai, M., Omenn, G. S., Gitlin, S. D., & Markovitz, D. M. (2015). Human Endogenous Retrovirus Type K (HERV-K) Particles Package and Transmit HERV-K–Related Sequences. Journal Of Virology, 89(14), 7187-7201. https://doi.org/10.1128/jvi.00544-15
+ *⁴   Stocking C, Kozak CA. Murine endogenous retroviruses. Cell Mol Life Sci. 2008 Nov;65(21):3383-98. doi: 10.1007/s00018-008-8497-0.
+* ⁵  Sharif, J., Shinkai, Y., & Koseki, H. (2013). Is there a role for endogenous retroviruses to mediate long-term adaptive phenotypic response upon environmental inputs? Philosophical Transactions Of The Royal Society B Biological Sciences, 368(1609), 20110340. https://doi.org/10.1098/rstb.2011.0340 
+* ⁶ Campos-Sánchez, R., Cremona, M. A., Pini, A., Chiaromonte, F., & Makova, K. D. (2016). Integration and Fixation Preferences of Human and Mouse Endogenous Retroviruses Uncovered with Functional Data Analysis. PLoS Computational Biology, 12(6), e1004956. https://doi.org/10.1371/journal.pcbi.1004956 
+* ⁷ Grandi, N., & Tramontano, E. (2018). Human endogenous retroviruses are ancient acquired elements still shaping innate immune responses. Frontiers In Immunology, 9, 2039. https://doi.org/10.3389/fimmu.2018.02039. 
+
 
 ## Authors
-Sanu Maya Montalbán Ferrer<sup>1,5</sup>, Maitane Ostolaza Etxebeste<sup>1,5</sup>, Aurora Pujol<sup>2,3,4</sup>, Anna Esteve Codina<sup>5,6</sup> & Tomàs Montserrat Ayuso<sup>1,5,6</sup>
+Maitane Ostolaza Etxebeste<sup>1,5</sup>, Sanu Maya Montalbán Ferrer<sup>1,5</sup>, Aurora Pujol<sup>2,3,4</sup>, Anna Esteve Codina<sup>5,6</sup> & Tomàs Montserrat Ayuso<sup>1,5,6</sup>
 
 * <sup>1</sup> Universitat de Vic – Universitat Central de Catalunya (UVic-UCC), C. de la Laura, 13, 08500 Vic, Spain
 * <sup>2</sup> Neurometabolic Diseases Laboratory, Bellvitge Biomedical Research Institute (IDIBELL), Barcelona, Spain
