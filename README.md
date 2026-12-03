@@ -49,9 +49,18 @@ The GENCODE files are distributed as `.gtf.gz`; the code reads them as `.zip` fi
 
 ## Requirements
 
+- R version 4.6.1
+- R packages used by `Final code.Rmd`:
+  - `data.table` (1.18.6.1): read, reshape and join the tables, and find overlaps between intervals
+  - `ggplot2` (4.0.3): make the plots
+  - `patchwork` (1.3.2): arrange the panels of the full-length barplot
+  - `scales` (1.4.0): format numbers and percentages
+  - `ragg` (1.5.2): save the PNG figures
+  - `rmarkdown` (2.32) and `knitr` (1.52): knit the Rmd
+
 ## Bibliography
-* ¹  Montserrat-Ayuso T, Pujol A, Esteve-Codina A. A comprehensive annotation of conserved protein domains in human endogenous retroviruses. NAR Genom Bioinform. 2026;8(1):lqag013. doi: 10.1093/nargab/lqag013. 
-* ² Griffiths DJ. Endogenous retroviruses in the human genome sequence. Genome Biol. 2001 Jun 5;2(6):reviews1017.1. doi: 10.1186/gb-2001-2-6-reviews1017.    
+* ¹  Montserrat-Ayuso, T., Pujol, A., & Esteve-Codina, A. (2026). A comprehensive annotation of conserved protein domains in human endogenous retroviruses. NAR Genomics And Bioinformatics, 8(1), lqag013. https://doi.org/10.1093/nargab/lqag013. 
+* ² Griffiths, D. J. (2001). Endogenous retroviruses in the human genome sequence. Genome Biology, 2(6), reviews1017.1. https://doi.org/10.1186/gb-2001-2-6-reviews1017. 
 * ³  Contreras-Galindo, R., Kaplan, M. H., Dube, D., Gonzalez-Hernandez, M. J., Chan, S., Meng, F., Dai, M., Omenn, G. S., Gitlin, S. D., & Markovitz, D. M. (2015). Human Endogenous Retrovirus Type K (HERV-K) Particles Package and Transmit HERV-K–Related Sequences. Journal Of Virology, 89(14), 7187-7201. https://doi.org/10.1128/jvi.00544-15
  *⁴   Stocking C, Kozak CA. Murine endogenous retroviruses. Cell Mol Life Sci. 2008 Nov;65(21):3383-98. doi: 10.1007/s00018-008-8497-0.
 * ⁵  Sharif, J., Shinkai, Y., & Koseki, H. (2013). Is there a role for endogenous retroviruses to mediate long-term adaptive phenotypic response upon environmental inputs? Philosophical Transactions Of The Royal Society B Biological Sciences, 368(1609), 20110340. https://doi.org/10.1098/rstb.2011.0340 
