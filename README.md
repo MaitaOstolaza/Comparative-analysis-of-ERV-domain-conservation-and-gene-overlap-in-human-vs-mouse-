@@ -10,7 +10,8 @@ Although most endogenous retroviruses (ERVs) have undergone extensive sequence d
 
 ## Project structure
 
-`Poster/
+```
+Poster/
 ├── data/
 │   ├── ERV_mouse_internal.bed
 │   ├── ERV_mouse_loci_annotated_domain.tsv
@@ -23,7 +24,8 @@ Although most endogenous retroviruses (ERVs) have undergone extensive sequence d
 │   ├── full_length_by_subfamily_top5_percent_horizontal.pdf / .png
 │   └── gene_class_alluvial_gene_body.pdf / .png
 ├──bibliography.pdf 
-└── Final code.Rmd`
+└── Final code.Rmd
+```
 
 ## Input data
 
