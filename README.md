@@ -1,5 +1,5 @@
 # Comparative analysis of ERV domain conservation and gene overlap in human and mouse
-
+ 
 This repository contains the code and bibliography used for the poster *"Comparative analysis of ERV domain conservation and gene overlap in human and mouse"*, presented at the XIV Jornada de Bioinformàtica i Genòmica organised by the Societat Catalana de Biologia (SCB) in December 2026.
 
 The project was carried out at the Centre Nacional d'Anàlisi Genòmica (CNAG) as part of the HERVarium project (https://hervarium.cnag.eu).
