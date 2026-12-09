@@ -2,7 +2,7 @@
 title: "Final code"
 author: "Maitane Ostolaza"
 date: "2026-11-25"
-output: html_document
+output: html_document 
 ---
 
 ```{r setup, include=FALSE}
