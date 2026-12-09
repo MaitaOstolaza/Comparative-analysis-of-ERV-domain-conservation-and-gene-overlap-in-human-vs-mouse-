@@ -28,7 +28,7 @@ library(scales)      # format numbers (1,000 separators, percentages)
 - Colour of the grey boxes with the species names.
 
 ```{r}
-species_colours <- c(Human = "#2E425B", Mouse = "#6D99BE")
+species_colours <- c(Human = "#e57b1a", Mouse = "#6D99BE")
 text_colour     <- "#333333"
 axis_colour     <- "#999999"
 strip_colour    <- "#f0f0f0"
@@ -297,6 +297,8 @@ counts[, label_percent := percent_label(percent_full_length, n_full_length, n_to
 
 We start from the common style (section 0.3) with base_size = 20, and we only add the sizes of this figure: axis numbers and axis titles (18), panel titles (20) and the letters A, B, C and D (plot.tag, bold, 20).
 
+The letters go in the top-left corner of each panel (plot.tag.position = c(0, 1)), on the same line as the panel title; the title has a left margin so it starts after the letter.
+
 Main title of the whole figure (above the four panels)
 
 ```{r}
@@ -304,10 +306,11 @@ theme_poster <- theme_poster_base(base_size = 20) +
   theme(
     axis.text  = element_text(size = 18),
     axis.title = element_text(size = 18),
-    plot.title = element_text(size = 20),
-    plot.tag   = element_text(face = "bold", size = 20))
+    plot.title = element_text(size = 20, margin = margin(b = 10, l = 26)),
+    plot.tag   = element_text(face = "bold", size = 20, hjust = 0, vjust = 1),
+    plot.tag.position = c(0, 1))
 
-figure_title <- "Full-length insertions in human vs mouse"
+figure_title <- "Complete insertions in human vs mouse"
 ```
 
 ## 2.4 Functions that draw one panel
@@ -336,7 +339,7 @@ plot_counts <- function(def) {
     scale_y_continuous(labels = comma,
                        expand = expansion(mult = c(0, 0.15))) +
     labs(title = "Absolute counts", x = NULL,
-         y = paste0("Number of insertions with\nfull-length ", def))}
+         y = paste0("Number of insertions with\ncomplete ", def))}
 
 plot_percent <- function(def) {
   ggplot(counts[definition == def],
@@ -368,9 +371,10 @@ figure <- (panel_a + panel_b) / (panel_c + panel_d) +
     tag_levels = "A",
     title = figure_title,
     theme = theme(plot.title = element_text(colour = text_colour, face = "bold",
-                                            size = 26, hjust = 0.5)))
+                                            size = 26, hjust = 0.5,
+                                            margin = margin(b = 20))))
 
-save_figure(figure, "full_length_barplot_combined", width = 9, height = 10)
+save_figure(figure, "full_length_barplot_combined", width = 8.5, height = 11)
 ```
 
 # 3. FAMILIES WITH FULL-LENGTH INSERTIONS IN HUMAN VS MOUSE  BARPLOT
@@ -391,7 +395,7 @@ out_name <- "full_length_by_subfamily_top5_percent_horizontal"
 
 top_n <- 5
 
-figure_title <- "Families with full-length insertions in human vs mouse"
+figure_title <- "Families with complete insertions in human vs mouse"
 
 ```
 
@@ -490,11 +494,11 @@ figure <- ggplot(counts_plot,
                      breaks = c(0, 10, 20),
                      expand = expansion(mult = c(0, 0.75))) +
   labs(title    = figure_title,
-       x = "% of full-length core domain insertions in the family",
+       x = "% of complete core domain insertions in the family",
        y = NULL) +
   theme_poster
 
-save_figure(figure, out_name, width = 7, height = 5.5)
+save_figure(figure, out_name, width = 8, height = 4.5)
 ```
 
 # 4. ERV OVERLAP BY GENE CLASS - ALLUVIAL PLOT
@@ -519,15 +523,15 @@ min_overlap <- 80
 
 class_order <- c("Protein-coding", "lncRNA", "Pseudogene", "Small RNA","Immunoglobulin", "T-cell receptor", "Other")
 
-class_colours   <- setNames(colorRampPalette(c("#0B3C6E", "#C9DDF0"))( length(class_order)), class_order)
+class_colours   <- setNames(rep("#243852", length(class_order)), class_order)
 
 figure_title <- "ERV overlap by gene class"
-subtitle     <- paste0("Annotated genes (GENCODE) with ≥ ", min_overlap,
-                       "%\nof the gene body overlapped by ERV")
+subtitle     <- paste0("Annotated genes with ≥ ", min_overlap,
+                       "% of the gene body overlapped by ERV")
 
 species_block_width <- 0.42   # width of the species blocks
 class_block_width   <- 0.62   # width of the gene-class blocks (wide, so the big names fit inside)
-gap_fraction        <- 0.07   # space between two blocks, as a fraction of all the genes
+gap_fraction        <- 0.035  # space between two blocks, as a fraction of all the genes
 min_block_fraction  <- 0.08   # minimum height of a gene-class block, as a fraction of all the genes
 
 size_species <- 6     # "Human / 179 genes" inside the species blocks
@@ -820,7 +824,7 @@ figure <- ggplot() +
             lineheight = 0.9) +
   scale_fill_manual(values = c(species_colours, class_colours)) +
   scale_x_continuous(breaks = c(1, 2), labels = c("Species", "Gene class"),
-                     expand = expansion(add = c(0.25, 0.85))) +
+                     expand = expansion(add = c(0, 0.7))) +
   scale_y_continuous(expand = expansion(mult = 0.01)) +
   coord_cartesian(clip = "off") +
   labs(title = figure_title, subtitle = subtitle, x = NULL, y = NULL) +
@@ -831,7 +835,7 @@ figure <- ggplot() +
         plot.title.position = "plot",   # centre the title on the figure
         axis.text.x     = element_text(colour = text_colour, face = "bold",
                                        size = 20, margin = margin(t = 6)),
-        plot.subtitle   = element_text(colour = "#666666", size = 19,
+        plot.subtitle   = element_text(colour = "#666666", size = 16,
                                        lineheight = 1,
                                        margin = margin(b = 10)),
         plot.margin     = margin(8, 12, 8, 12),
